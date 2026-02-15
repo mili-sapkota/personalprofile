@@ -1,0 +1,183 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  line-height: 1.6;
+  background: linear-gradient(to right, #f9f9f9, #eef2f3);
+  color: #333;
+  position: relative; /* allows positioning inside */
+}
+
+/* Navigation */
+nav {
+  background: linear-gradient(90deg, #4a69bd, #6a89cc);
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+nav a:hover {
+  color: #ffdd57;
+  transform: scale(1.1);
+}
+
+/* Main Content */
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Montserrat', sans-serif;
+  color: #0b3c5d;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: #1f3c88;
+  margin: 20px 0 10px;
+}
+
+/* Profile Image (fixed top-right corner, square) */
+.profile-pic {
+  position: fixed;       /* anchored to viewport */
+  top: 90px;             /* just below navbar */
+  right: 3px;           /* aligned further right */
+  border-radius: 10px;      /* square shape */
+  width: 170px;
+  height: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+  z-index: 500;          /* stays above boxes */
+}
+.profile-pic:hover {
+  transform: scale(1.05);
+}
+
+/* Sections */
+section {
+  background-color: #ffffff;
+  padding: 12px;         /* reduced padding for smaller height */
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  line-height: 1.4;      /* tighter line spacing */
+}
+section#introduction {
+  max-height: 150px;     /* limit intro box height */
+  overflow: hidden;      /* hides overflow text if too long */
+}
+
+/* Lists */
+ul {
+  margin-left: 20px;
+  list-style-type: square;
+}
+ul li {
+  margin: 5px 0;
+  transition: color 0.3s ease;
+}
+ul li:hover {
+  color: #4a69bd;
+}
+
+/* Tables (projects.html) */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+th, td {
+  border: 1px solid #333;
+  padding: 10px;
+  text-align: left;
+}
+th {
+  background: #4a69bd;
+  color: #fff;
+}
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Gallery (gallery.html) */
+.gallery-item {
+  text-align: center;
+  margin: 20px 0;
+}
+.gallery-item img {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gallery-item img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+/* Contact iframe (contact.html) */
+iframe {
+  border: 3px solid #4a69bd;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+  main {
+    padding: 15px;
+  }
+  .profile-pic {
+    position: static;    /* reset for smaller screens */
+    display: block;
+    margin: 20px auto;
+  }
+  section#introduction {
+    max-height: none;    /* allow full height on small screens */
+  }
+}
+
+@media (max-width: 768px) {
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+  table, th, td {
+    font-size: 0.9rem;
+  }
+  iframe {
+    width: 100%;
+    height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  h2, h3 {
+    font-size: 1.2rem;
+  }
+  nav {
+    padding: 8px;
+  }
+}
